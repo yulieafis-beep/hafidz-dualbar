@@ -561,3 +561,73 @@ against the original DEX instructions.
 Complete register-level disassembly of drawDots(),
 then reconstruct syncAnimationTargets() and verify
 the relationship between dot rendering and animation.
+
+## CHECKPOINT 17 — Network Dot Rendering & Animation Analysis
+
+Date: 2026-12-13
+
+### Scope
+- drawDots()
+- syncAnimationTargets()
+- run()
+- Network dot rendering and animation behavior.
+
+### Findings
+
+#### getEffectiveDotLevel()
+- [x] Method identified.
+- [x] Wi-Fi priority identified.
+- [x] Mobile-data fallback identified.
+- [x] Cellular level clamping identified.
+
+#### drawDots()
+- [x] Method identified in original DEX.
+- [x] Register count: 20.
+- [x] Incoming registers: 4.
+- [x] Instruction size: 261 code units.
+- [x] Main drawing fields identified.
+- [ ] Complete coordinate reconstruction.
+- [ ] Horizontal spacing verification.
+- [ ] Dot radius verification.
+- [ ] Vertical animation calculation verification.
+- [ ] Alpha interpolation verification.
+
+#### syncAnimationTargets()
+- [x] Method identified.
+- [x] Instruction size: 139 code units.
+- [x] Main transition fields identified.
+- [ ] Complete instruction-level verification.
+- [ ] Verify all transition branches.
+
+#### run()
+- [x] Animation runner identified in preliminary analysis.
+- [ ] Verify animation step progression.
+- [ ] Verify animation completion condition.
+- [ ] Verify callback scheduling.
+- [ ] Verify 16 ms and 400 ms intervals directly against DEX.
+- [ ] Verify interaction with readNetworkState().
+
+### Important Verification Note
+The reported animation timing and detailed run() behavior
+remain preliminary until independently verified against
+the original DEX instructions.
+
+Do not use unverified values as implementation constants.
+
+### Project Safety
+- Original Android 10 archive preserved.
+- Original DEX remains unmodified.
+- No SystemUI modifications performed.
+- Android 17 adaptation not approved.
+
+### Next Step
+Complete the register-level reconstruction of drawDots(),
+including dot coordinates, radius, vertical movement,
+and alpha interpolation.
+
+Then verify run() and syncAnimationTargets()
+instruction by instruction.
+
+### Project Status
+Current phase: Android 10 source reverse engineering.
+Implementation phase: Not started.
