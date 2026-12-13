@@ -224,3 +224,36 @@ Stage 10D: Inventory drawable resources and investigate their dependencies.
 - Preserve original files.
 - Create backups before modifications.
 - Verify every stage.
+
+## CHECKPOINT 10 — Drawable and DEX Inventory
+
+Date: 2026-12-13
+
+### Stage 10D — Drawable Resources
+- [x] 14 drawable XML files inventoried.
+- [x] All 14 XML files parsed successfully.
+- [x] Six normal Wi-Fi drawables identified.
+- [x] Six unavailable Wi-Fi drawables identified.
+- [x] Airplane and no-internet drawables identified.
+- [x] Group and clip-path structures identified.
+- [x] No external resource references found in drawable XML.
+
+### Stage 10E — DEX Structure
+- [x] DEX 039 inspected (18,760 bytes).
+- [x] Two custom View classes identified.
+- [x] Method inventories recorded.
+- [x] Class fields and superclass relationships inspected.
+- [x] Framework and SystemUI API references inventoried.
+- [ ] Full bytecode instruction analysis pending.
+
+### Important Compatibility Findings
+- Both custom classes extend android.view.View.
+- Battery view uses battery broadcasts and PowerManager.
+- Network view uses ConnectivityManager, WifiManager and TelephonyManager.
+- SystemUI integration references Dependency and DarkIconDispatcher.
+- Android 17 compatibility remains unverified.
+
+### Safety
+- Original archive preserved.
+- No SystemUI modifications performed.
+- Full bytecode analysis remains pending.
