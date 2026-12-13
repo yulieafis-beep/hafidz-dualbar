@@ -386,3 +386,47 @@ https://github.com/yulieafis-beep/hafidz-dualbar
 
 END OF README
 
+
+ ============================================
+HAFIDZ-DUALBAR
+CHECKPOINT 29
+CENTER & BOTTOM DRAWABLE ANALYSIS
+============================================
+
+SOURCE:
+iPhone Duo Kw (A10).zip
+
+DEX METHODS:
+[x] getCenterDrawableRes identified
+[x] drawCenterIcon identified
+[x] drawSingleCenterIcon identified
+[x] drawBottom identified
+[x] drawBottomMode identified
+[x] drawAirplaneIcon identified
+[x] drawDots identified
+
+RESOURCE INSPECTION:
+[x] 14 drawable XML files inspected
+[x] SHA-256 resource comparison completed
+[x] Duplicate Wi-Fi drawable contents found
+[x] No-internet drawable inspected
+[x] Airplane drawable inspected
+
+NOT VERIFIED:
+[ ] Exact center drawable selection
+[ ] Exact bottom drawable selection
+[ ] Airplane icon selection conditions
+[ ] Canvas coordinates
+[ ] Animation transitions
+
+PROJECT SAFETY:
+- Original DEX preserved.
+- Original drawable files preserved.
+- No SystemUI modifications.
+- Implementation not started.
+
+NEXT:
+CHECKPOINT 30
+DRAWING METHOD BYTECODE ANALYSIS
+============================================
+
