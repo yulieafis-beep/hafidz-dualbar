@@ -631,3 +631,146 @@ instruction by instruction.
 ### Project Status
 Current phase: Android 10 source reverse engineering.
 Implementation phase: Not started.
+
+## CHECKPOINT 18 — Network View Rendering Reconstruction
+
+Date: 2026-12-13
+
+### Objective
+Continue reconstructing the original Android 10 Network View
+before any Android 17 adaptation.
+
+### Source Integrity
+- Original archive: iPhone Duo Kw (A10).zip
+- Original DEX SHA-256:
+  02c5357336aa71c3a7e5dc4b67b7f9c219c4d8490c9d2fa2cd7c01b06243ab31
+- Original archive and DEX must remain unchanged.
+
+### Findings
+- getEffectiveDotLevel(): reconstructed.
+- drawDots(): method identified, 20 registers,
+  4 incoming registers, 261 code units.
+- syncAnimationTargets(): method identified,
+  139 code units.
+- run(): animation runner identified.
+- Latest reconstruction of drawing geometry and animation
+  requires independent verification against original DEX.
+- Reported animation intervals and step limits also
+  require direct verification.
+
+### Verification Status
+- [x] Original source identified.
+- [x] getEffectiveDotLevel() reconstructed.
+- [x] drawDots() identified.
+- [x] Main drawing fields identified.
+- [ ] Verify drawDots() formulas and branches.
+- [ ] Verify alpha interpolation.
+- [ ] Complete syncAnimationTargets() verification.
+- [ ] Complete run() verification.
+- [ ] Analyze onDraw().
+- [ ] Analyze view dimension initialization.
+- [ ] Analyze mS, mCx, and mCy assignments.
+- [ ] Analyze readNetworkState().
+- [ ] Analyze center and bottom drawable rendering.
+- [ ] Android 17 compatibility assessment.
+- [ ] SystemUI implementation and testing.
+
+### Project Safety
+- Original Android 10 archive preserved.
+- Original DEX unmodified.
+- No SystemUI modifications approved.
+- Android 17 adaptation not started.
+
+### Next Step
+CHECKPOINT 19 — Network View Lifecycle and Geometry Analysis.
+
+Start with onDraw(), view dimensions, and coordinate initialization.
+
+Current phase: Android 10 source reverse engineering.
+Implementation phase: NOT STARTED.
+
+# CHECKPOINT 21 — Network View Lifecycle Analysis Preparation
+
+Date: 2026-12-13
+
+## Project
+DualBar — Android 10 Source Reverse Engineering
+
+## Previous Checkpoint
+CHECKPOINT 20 — Network View Lifecycle and Geometry Analysis
+
+## 1. Identified Methods
+- getEffectiveDotLevel()
+- drawDots()
+- syncAnimationTargets()
+- run()
+
+Note:
+Detailed geometry and animation findings still require
+independent instruction-level verification.
+
+## 2. Current Analysis Target
+
+### A. View Lifecycle
+- [ ] Locate onDraw().
+- [ ] Verify rendering method calls.
+- [ ] Locate onMeasure().
+- [ ] Locate onSizeChanged().
+- [ ] Verify invalidate() usage.
+
+### B. Geometry Initialization
+- [ ] Locate mS initialization.
+- [ ] Locate mCx initialization.
+- [ ] Locate mCy initialization.
+- [ ] Verify View dimensions and coordinate calculations.
+
+### C. Network State
+- [ ] Locate readNetworkState().
+- [ ] Verify mWifiLevel updates.
+- [ ] Verify mSignalLevel updates.
+- [ ] Verify mIsMobileData updates.
+- [ ] Verify airplane-mode handling.
+
+### D. Drawable Rendering
+- [ ] Verify center drawable selection.
+- [ ] Verify bottom drawable selection.
+- [ ] Verify drawable transition behavior.
+
+## 3. Rendering Flow — Working Hypothesis
+
+Network State
+    |
+readNetworkState()
+    |
+syncAnimationTargets()
+    |
+Animation Runner
+    |
+onDraw()
+    |
+drawDots() + Center Drawable + Bottom Drawable
+    |
+Status Bar
+
+This flow is a working map, not a fully verified
+method-call sequence.
+
+## 4. Project Safety
+- Original Android 10 archive preserved.
+- Original DEX must remain unchanged.
+- No SystemUI modifications performed.
+- Android 17 adaptation not approved.
+
+## 5. Next Step
+CHECKPOINT 22 — Direct DEX Verification of Network View Lifecycle.
+
+Priority:
+1. Locate onDraw().
+2. Verify actual rendering calls.
+3. Locate dimension and coordinate initialization.
+4. Trace readNetworkState().
+
+## 6. Project Phase
+Android 10 source reverse engineering.
+
+Implementation phase: NOT STARTED.
