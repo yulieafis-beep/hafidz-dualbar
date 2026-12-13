@@ -445,3 +445,52 @@ subject to final bytecode verification.
 Complete register-level reconstruction of drawDots(),
 then correlate its calculations with syncAnimationTargets().
 Proceed to Stage 10G only after the source analysis is complete.
+
+## CHECKPOINT 15 — Network Dot Level Logic Analysis
+
+Date: 2026-12-13
+
+### Scope
+- Network View: getEffectiveDotLevel()
+- Relationship with mWifiLevel, mSignalLevel,
+  and mIsMobileData.
+- Preparation for drawDots() reconstruction.
+
+### Preliminary Findings
+- getEffectiveDotLevel() is the method responsible
+  for determining the effective network dot level.
+- The previously proposed logic uses Wi-Fi level
+  as the primary source.
+- Mobile signal level is considered when Wi-Fi
+  level is unavailable and mobile data is active.
+- A maximum level of four dots was proposed.
+- Exact fallback and clamping behavior remains
+  subject to bytecode verification.
+
+### Verification Status
+- [ ] Complete instruction-by-instruction verification.
+- [ ] Confirm all conditional branches.
+- [ ] Confirm exact clamping behavior.
+- [ ] Verify register-to-field mapping.
+- [ ] Reconstruct drawDots() coordinate calculations.
+- [ ] Verify alpha interpolation.
+- [ ] Correlate dot level with syncAnimationTargets().
+- [ ] Verify animation scheduling and timing.
+- [ ] Android 17 compatibility assessment.
+
+### Important Note
+The proposed getEffectiveDotLevel() logic is
+preliminary and must not be treated as a verified
+bytecode reconstruction until independently checked.
+
+### Project Safety
+- Original Android 10 archive preserved.
+- Source DEX remains unmodified.
+- No SystemUI modifications performed.
+- Android 17 adaptation not approved.
+
+### Next Step
+Verify getEffectiveDotLevel() directly against DEX
+instructions, then continue register-level
+reconstruction of drawDots().
+
