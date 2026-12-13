@@ -168,3 +168,59 @@ Analyze the original tutorial components and dependencies before examining adapt
 - Preserve original files.
 - Create backups before modifications.
 - Verify every stage.
+
+## CHECKPOINT 09 — Android 10 Source Analysis Progress
+
+Date: 2026-12-13
+
+### Source
+- Original archive: iPhone Duo Kw (A10).zip
+- Source preserved.
+- Analysis performed without modifying SystemUI.
+
+### Completed Analysis
+
+#### 10A — Guide.xml
+- [x] Preference keys identified.
+- [x] Preference controller identified.
+- [x] Dependency inconsistencies identified.
+- [x] String resource issues identified.
+- [x] NetworkTrafficSB reference identified.
+
+#### 10B — classes.dex
+- [x] DEX archive entry inspected.
+- [x] Two main custom view classes identified:
+  - IPhoneDuoBatteryView
+  - IPhoneDuoNetworkView
+- [x] Custom view inheritance and references recorded.
+- [ ] Full bytecode method analysis pending.
+
+#### 10C — system_icons.xml
+- [x] Main LinearLayout identified.
+- [x] HideLayout structure identified.
+- [x] ShowLayout structure identified.
+- [x] StatusIconContainer and BatteryMeterView identified.
+- [x] NetworkTrafficSB and custom views identified.
+- [x] Layout dependencies recorded.
+
+### Important Findings
+- Both layout wrappers use the same preference key.
+- Both layouts contain a view with ID battery.
+- Custom classes and ROM-specific resources require compatibility analysis.
+- Direct application to Android 17 is not approved.
+
+### Current Project Position
+- Android 10 tutorial collected.
+- Initial source analysis completed through Stage 10C.
+- Full DEX bytecode analysis remains pending.
+- Android 17 SystemUI analysis not started.
+- No SystemUI modifications performed.
+
+### Next Step
+Stage 10D: Inventory drawable resources and investigate their dependencies.
+
+### Safety Rules
+- Do not modify SystemUI before analysis is complete.
+- Preserve original files.
+- Create backups before modifications.
+- Verify every stage.
