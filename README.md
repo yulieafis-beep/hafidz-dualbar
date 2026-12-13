@@ -440,3 +440,8 @@ DRAWING METHOD BYTECODE ANALYSIS
 - **Repository & DEX:** Branch `main` (`HEAD 1de9666`, 15 commits); `analysis/source/classes.dex` untracked (18,760 bytes, SHA256 matches original archive).
 - **Field & Compatibility Notes:** Confirmed fields `mRect`, `mBoltBounds`, `mBoltMatrix`, `mBoltPaint`, `mDrawBoltPath`, `mTextBounds`; Android 17 `SystemUI.apk` not present in snapshot; original DEX unchanged and no SystemUI/ROM modification.
 - **Next:** CHECKPOINT 45 — Source Analysis Correction & Documentation Sync.
+
+### CHECKPOINT 48 — Battery Geometry Bytecode Analysis
+- **Bytecode Verified:** `prepRing()` (`RectF.set()`, `Paint.setStrokeWidth()`, `mCharging`/`mPowerSave`/`mRainbowStyle`, `ensureRainbowShaders()`), `drawRingAnimated()` (`mSplitProgress`, `mTrack`, `mFill`, `getAnimatedLevel()`, two `arc()` calls, `Math.min()`), and `drawBoltIcon()` (`mBoltPath`, `mBoltBounds`, `mBoltMatrix`, `mDrawBoltPath`, `mBoltPaint`, `Matrix.reset()`/`postTranslate()`/`postScale()`, `Path.transform()`, `Canvas.drawPath()`).
+- **Status:** Exact dimensions, angles, bolt coordinates, and interpolation remain unverified; original DEX unchanged, no SystemUI modification, implementation not started.
+- **Next:** CHECKPOINT 49 — Measurement and Geometry Constant Analysis.

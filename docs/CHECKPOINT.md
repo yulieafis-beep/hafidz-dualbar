@@ -1261,3 +1261,43 @@ Safety:
 Next:
 CHECKPOINT 45 — Source Analysis Correction & Documentation Sync.
 
+
+## CHECKPOINT 48 — Battery Geometry Bytecode Analysis
+
+Verified from DEX instructions:
+
+prepRing():
+- Reads mS, mCx, mCy.
+- Calls RectF.set().
+- Calls Paint.setStrokeWidth().
+- Checks mCharging, mPowerSave, and mRainbowStyle.
+- Calls ensureRainbowShaders().
+- Configures Paint shaders and colors.
+
+drawRingAnimated():
+- Reads mSplitProgress, mTrack, and mFill.
+- Calls getAnimatedLevel().
+- Calls arc() twice.
+- Uses Math.min().
+
+drawBoltIcon():
+- Uses mBoltPath, mBoltBounds, mBoltMatrix,
+  mDrawBoltPath, and mBoltPaint.
+- Calls Matrix.reset().
+- Calls Matrix.postTranslate().
+- Calls Matrix.postScale().
+- Calls Path.transform().
+- Calls Canvas.drawPath().
+
+Exact radius, stroke width, arc angles,
+bolt coordinates, and animation interpolation
+remain unverified.
+
+Original DEX unchanged.
+No SystemUI modification.
+Implementation not started.
+
+Next:
+CHECKPOINT 49 — Measurement and Geometry
+Constant Analysis.
+
