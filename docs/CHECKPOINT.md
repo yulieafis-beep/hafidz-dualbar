@@ -1231,3 +1231,33 @@ IPhoneDuoBatteryView
 ### Next
 CHECKPOINT 39 — Battery Settings & Animation Logic.
 
+
+## CHECKPOINT 44 — Repository & Source Integrity Audit
+
+- Repository snapshot extracted and inspected.
+- Branch main, HEAD 1de9666.
+- 15 commits in transferred Git snapshot.
+- docs/CHECKPOINT.md ends at checkpoint 21.
+- PROJECT_STATUS.md and CHANGELOG.md are empty.
+- analysis/source/classes.dex is untracked.
+- DEX size: 18,760 bytes.
+- DEX SHA256 matches original archive.
+
+Field corrections:
+- Confirmed: mRect, mBoltBounds, mBoltMatrix,
+  mBoltPaint, mDrawBoltPath, mTextBounds.
+- mRingBounds and mBoltPath are not confirmed.
+- mS, mCx, mCy are not confirmed as fields.
+
+Android 17:
+- Target SystemUI.apk not present in inspected snapshot.
+- Target compatibility remains unverified.
+
+Safety:
+- Original DEX unchanged.
+- No SystemUI or ROM modification.
+- Implementation not started.
+
+Next:
+CHECKPOINT 45 — Source Analysis Correction & Documentation Sync.
+

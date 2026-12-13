@@ -435,3 +435,8 @@ DRAWING METHOD BYTECODE ANALYSIS
 - **Class:** `IPhoneDuoBatteryView` (21 methods, including ring & rainbow shader rendering, `ACTION_BATTERY_CHANGED` & `PowerManager.isPowerSaveMode()` state reads, and `DarkReceiver` / `Runnable` lifecycle cleanup).
 - **Status:** Analysis completed; original DEX preserved, no SystemUI modification, implementation not started.
 - **Next:** CHECKPOINT 39 — Battery Settings & Animation Logic.
+
+### CHECKPOINT 44 — Repository & Source Integrity Audit
+- **Repository & DEX:** Branch `main` (`HEAD 1de9666`, 15 commits); `analysis/source/classes.dex` untracked (18,760 bytes, SHA256 matches original archive).
+- **Field & Compatibility Notes:** Confirmed fields `mRect`, `mBoltBounds`, `mBoltMatrix`, `mBoltPaint`, `mDrawBoltPath`, `mTextBounds`; Android 17 `SystemUI.apk` not present in snapshot; original DEX unchanged and no SystemUI/ROM modification.
+- **Next:** CHECKPOINT 45 — Source Analysis Correction & Documentation Sync.
