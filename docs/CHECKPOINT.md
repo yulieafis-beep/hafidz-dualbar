@@ -315,3 +315,48 @@ Date: 2026-12-13
 
 ### Next Step
 Continue Stage 10F with drawing, animation, and bytecode control-flow analysis.
+
+## CHECKPOINT 12 — Drawing and Animation Analysis
+
+Date: 2026-12-13
+
+### Battery View
+- [x] onDraw() drawing flow inventoried.
+- [x] prepRing() identified.
+- [x] drawRingAnimated() identified.
+- [x] drawTopLabel() identified.
+- [x] ensureRainbowShaders() identified.
+- [x] getAnimatedLevel() identified.
+- [x] drawBoltIcon() identified.
+- [x] drawPercentText() identified.
+
+### Network View
+- [x] onDraw() drawing flow inventoried.
+- [x] drawCenterIcon() identified.
+- [x] drawBottom() identified.
+- [x] drawDots() identified.
+- [x] drawAirplaneIcon() identified.
+- [x] drawBottomMode() identified.
+- [x] getEffectiveDotLevel() identified.
+- [x] syncAnimationTargets() identified.
+
+### View Lifecycle
+- [x] onAttachedToWindow() identified.
+- [x] onDetachedFromWindow() identified.
+- [x] run() methods identified.
+- [x] DarkReceiver registration and cleanup identified.
+
+### Pending Analysis
+- [ ] Full animation bytecode reconstruction.
+- [ ] Runnable scheduling and callback behavior.
+- [ ] Complete control-flow analysis.
+- [ ] Exception handler analysis.
+- [ ] Android 17 compatibility assessment.
+
+### Project Safety
+- Original Android 10 archive preserved.
+- No SystemUI modifications performed.
+- Android 17 adaptation not approved.
+
+### Next Step
+Analyze getAnimatedLevel(), drawDots(), and run() methods in detail.
