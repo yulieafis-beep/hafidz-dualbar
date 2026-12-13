@@ -430,3 +430,8 @@ CHECKPOINT 30
 DRAWING METHOD BYTECODE ANALYSIS
 ============================================
 
+
+### CHECKPOINT 38 — Battery View Analysis
+- **Class:** `IPhoneDuoBatteryView` (21 methods, including ring & rainbow shader rendering, `ACTION_BATTERY_CHANGED` & `PowerManager.isPowerSaveMode()` state reads, and `DarkReceiver` / `Runnable` lifecycle cleanup).
+- **Status:** Analysis completed; original DEX preserved, no SystemUI modification, implementation not started.
+- **Next:** CHECKPOINT 39 — Battery Settings & Animation Logic.

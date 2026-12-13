@@ -774,3 +774,460 @@ Priority:
 Android 10 source reverse engineering.
 
 Implementation phase: NOT STARTED.
+
+## CHECKPOINT 38 — Battery View Analysis
+
+### Class
+IPhoneDuoBatteryView
+
+### Method inventory
+- Constructor
+- arc()
+- drawBoltIcon()
+- drawPercentText()
+- drawRingAnimated()
+- drawTopLabel()
+- ensureRainbowShaders()
+- fillColor()
+- getAnimatedLevel()
+- makePaint()
+- prepRing()
+- readBatteryState()
+- trackColor()
+- updateTint()
+- onAttachedToWindow()
+- onDarkChanged()
+- onDetachedFromWindow()
+- onDraw()
+- onLayout()
+- onMeasure()
+- run()
+
+### Battery state
+- Uses ACTION_BATTERY_CHANGED.
+- Uses Context.registerReceiver().
+- Reads Intent extras.
+- Uses PowerManager.isPowerSaveMode().
+- Reads Settings.System values.
+
+### Visual engine
+- Canvas.drawArc().
+- Canvas.drawPath().
+- SweepGradient.
+- Matrix.
+- Paint alpha.
+- SystemClock.uptimeMillis().
+
+### Important fields
+- mLevel
+- mCharging
+- mPowerSave
+- mShowPercent
+- mRainbowStyle
+- mRainbowFillShader
+- mRainbowTrackShader
+- mAnimStep
+- mSplitProgress
+
+### Lifecycle
+- DarkReceiver registration and removal.
+- Runnable cleanup.
+- Battery state update.
+
+### Pending
+- Exact preference keys and defaults.
+- Charging animation formula.
+- Rainbow color configuration.
+- Battery ring geometry.
+- Android 17 API compatibility.
+- Battery broadcast behavior validation.
+
+### Safety
+- Original DEX preserved.
+- No SystemUI modification.
+- Implementation not started.
+
+### Next
+CHECKPOINT 39 — Battery Settings & Animation Logic.
+
+
+## CHECKPOINT 38 — Battery View Analysis
+
+### Class
+IPhoneDuoBatteryView
+
+### Method inventory
+- Constructor
+- arc()
+- drawBoltIcon()
+- drawPercentText()
+- drawRingAnimated()
+- drawTopLabel()
+- ensureRainbowShaders()
+- fillColor()
+- getAnimatedLevel()
+- makePaint()
+- prepRing()
+- readBatteryState()
+- trackColor()
+- updateTint()
+- onAttachedToWindow()
+- onDarkChanged()
+- onDetachedFromWindow()
+- onDraw()
+- onLayout()
+- onMeasure()
+- run()
+
+### Battery state
+- Uses ACTION_BATTERY_CHANGED.
+- Uses Context.registerReceiver().
+- Reads Intent extras.
+- Uses PowerManager.isPowerSaveMode().
+- Reads Settings.System values.
+
+### Visual engine
+- Canvas.drawArc().
+- Canvas.drawPath().
+- SweepGradient.
+- Matrix.
+- Paint alpha.
+- SystemClock.uptimeMillis().
+
+### Important fields
+- mLevel
+- mCharging
+- mPowerSave
+- mShowPercent
+- mRainbowStyle
+- mRainbowFillShader
+- mRainbowTrackShader
+- mAnimStep
+- mSplitProgress
+
+### Lifecycle
+- DarkReceiver registration and removal.
+- Runnable cleanup.
+- Battery state update.
+
+### Pending
+- Exact preference keys and defaults.
+- Charging animation formula.
+- Rainbow color configuration.
+- Battery ring geometry.
+- Android 17 API compatibility.
+- Battery broadcast behavior validation.
+
+### Safety
+- Original DEX preserved.
+- No SystemUI modification.
+- Implementation not started.
+
+### Next
+CHECKPOINT 39 — Battery Settings & Animation Logic.
+
+
+## CHECKPOINT 38 — Battery View Analysis
+
+### Class
+IPhoneDuoBatteryView
+
+### Method inventory
+- Constructor
+- arc()
+- drawBoltIcon()
+- drawPercentText()
+- drawRingAnimated()
+- drawTopLabel()
+- ensureRainbowShaders()
+- fillColor()
+- getAnimatedLevel()
+- makePaint()
+- prepRing()
+- readBatteryState()
+- trackColor()
+- updateTint()
+- onAttachedToWindow()
+- onDarkChanged()
+- onDetachedFromWindow()
+- onDraw()
+- onLayout()
+- onMeasure()
+- run()
+
+### Battery state
+- Uses ACTION_BATTERY_CHANGED.
+- Uses Context.registerReceiver().
+- Reads Intent extras.
+- Uses PowerManager.isPowerSaveMode().
+- Reads Settings.System values.
+
+### Visual engine
+- Canvas.drawArc().
+- Canvas.drawPath().
+- SweepGradient.
+- Matrix.
+- Paint alpha.
+- SystemClock.uptimeMillis().
+
+### Important fields
+- mLevel
+- mCharging
+- mPowerSave
+- mShowPercent
+- mRainbowStyle
+- mRainbowFillShader
+- mRainbowTrackShader
+- mAnimStep
+- mSplitProgress
+
+### Lifecycle
+- DarkReceiver registration and removal.
+- Runnable cleanup.
+- Battery state update.
+
+### Pending
+- Exact preference keys and defaults.
+- Charging animation formula.
+- Rainbow color configuration.
+- Battery ring geometry.
+- Android 17 API compatibility.
+- Battery broadcast behavior validation.
+
+### Safety
+- Original DEX preserved.
+- No SystemUI modification.
+- Implementation not started.
+
+### Next
+CHECKPOINT 39 — Battery Settings & Animation Logic.
+
+
+## CHECKPOINT 38 — Battery View Analysis
+
+### Class
+IPhoneDuoBatteryView
+
+### Method inventory
+- Constructor
+- arc()
+- drawBoltIcon()
+- drawPercentText()
+- drawRingAnimated()
+- drawTopLabel()
+- ensureRainbowShaders()
+- fillColor()
+- getAnimatedLevel()
+- makePaint()
+- prepRing()
+- readBatteryState()
+- trackColor()
+- updateTint()
+- onAttachedToWindow()
+- onDarkChanged()
+- onDetachedFromWindow()
+- onDraw()
+- onLayout()
+- onMeasure()
+- run()
+
+### Battery state
+- Uses ACTION_BATTERY_CHANGED.
+- Uses Context.registerReceiver().
+- Reads Intent extras.
+- Uses PowerManager.isPowerSaveMode().
+- Reads Settings.System values.
+
+### Visual engine
+- Canvas.drawArc().
+- Canvas.drawPath().
+- SweepGradient.
+- Matrix.
+- Paint alpha.
+- SystemClock.uptimeMillis().
+
+### Important fields
+- mLevel
+- mCharging
+- mPowerSave
+- mShowPercent
+- mRainbowStyle
+- mRainbowFillShader
+- mRainbowTrackShader
+- mAnimStep
+- mSplitProgress
+
+### Lifecycle
+- DarkReceiver registration and removal.
+- Runnable cleanup.
+- Battery state update.
+
+### Pending
+- Exact preference keys and defaults.
+- Charging animation formula.
+- Rainbow color configuration.
+- Battery ring geometry.
+- Android 17 API compatibility.
+- Battery broadcast behavior validation.
+
+### Safety
+- Original DEX preserved.
+- No SystemUI modification.
+- Implementation not started.
+
+### Next
+CHECKPOINT 39 — Battery Settings & Animation Logic.
+
+
+## CHECKPOINT 38 — Battery View Analysis
+
+### Class
+IPhoneDuoBatteryView
+
+### Method inventory
+- Constructor
+- arc()
+- drawBoltIcon()
+- drawPercentText()
+- drawRingAnimated()
+- drawTopLabel()
+- ensureRainbowShaders()
+- fillColor()
+- getAnimatedLevel()
+- makePaint()
+- prepRing()
+- readBatteryState()
+- trackColor()
+- updateTint()
+- onAttachedToWindow()
+- onDarkChanged()
+- onDetachedFromWindow()
+- onDraw()
+- onLayout()
+- onMeasure()
+- run()
+
+### Battery state
+- Uses ACTION_BATTERY_CHANGED.
+- Uses Context.registerReceiver().
+- Reads Intent extras.
+- Uses PowerManager.isPowerSaveMode().
+- Reads Settings.System values.
+
+### Visual engine
+- Canvas.drawArc().
+- Canvas.drawPath().
+- SweepGradient.
+- Matrix.
+- Paint alpha.
+- SystemClock.uptimeMillis().
+
+### Important fields
+- mLevel
+- mCharging
+- mPowerSave
+- mShowPercent
+- mRainbowStyle
+- mRainbowFillShader
+- mRainbowTrackShader
+- mAnimStep
+- mSplitProgress
+
+### Lifecycle
+- DarkReceiver registration and removal.
+- Runnable cleanup.
+- Battery state update.
+
+### Pending
+- Exact preference keys and defaults.
+- Charging animation formula.
+- Rainbow color configuration.
+- Battery ring geometry.
+- Android 17 API compatibility.
+- Battery broadcast behavior validation.
+
+### Safety
+- Original DEX preserved.
+- No SystemUI modification.
+- Implementation not started.
+
+### Next
+CHECKPOINT 39 — Battery Settings & Animation Logic.
+
+
+
+## CHECKPOINT 38 — Battery View Analysis
+
+### Class
+IPhoneDuoBatteryView
+
+### Method inventory
+- Constructor
+- arc()
+- drawBoltIcon()
+- drawPercentText()
+- drawRingAnimated()
+- drawTopLabel()
+- ensureRainbowShaders()
+- fillColor()
+- getAnimatedLevel()
+- makePaint()
+- prepRing()
+- readBatteryState()
+- trackColor()
+- updateTint()
+- onAttachedToWindow()
+- onDarkChanged()
+- onDetachedFromWindow()
+- onDraw()
+- onLayout()
+- onMeasure()
+- run()
+
+### Battery state
+- Uses ACTION_BATTERY_CHANGED.
+- Uses Context.registerReceiver().
+- Reads Intent extras.
+- Uses PowerManager.isPowerSaveMode().
+- Reads Settings.System values.
+
+### Visual engine
+- Canvas.drawArc().
+- Canvas.drawPath().
+- SweepGradient.
+- Matrix.
+- Paint alpha.
+- SystemClock.uptimeMillis().
+
+### Important fields
+- mLevel
+- mCharging
+- mPowerSave
+- mShowPercent
+- mRainbowStyle
+- mRainbowFillShader
+- mRainbowTrackShader
+- mAnimStep
+- mSplitProgress
+
+### Lifecycle
+- DarkReceiver registration and removal.
+- Runnable cleanup.
+- Battery state update.
+
+### Pending
+- Exact preference keys and defaults.
+- Charging animation formula.
+- Rainbow color configuration.
+- Battery ring geometry.
+- Android 17 API compatibility.
+- Battery broadcast behavior validation.
+
+### Safety
+- Original DEX preserved.
+- No SystemUI modification.
+- Implementation not started.
+
+### Next
+CHECKPOINT 39 — Battery Settings & Animation Logic.
+
