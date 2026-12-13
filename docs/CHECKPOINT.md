@@ -257,3 +257,61 @@ Date: 2026-12-13
 - Original archive preserved.
 - No SystemUI modifications performed.
 - Full bytecode analysis remains pending.
+
+## CHECKPOINT 11 — Partial Bytecode Analysis
+
+Date: 2026-12-13
+
+### Stage 10F — Partial Method Analysis
+
+#### Battery View
+- [x] readBatteryState() inspected.
+- [x] Method size recorded: 350 code units.
+- [x] Register count recorded: 8.
+- [x] Battery preference keys identified:
+  - iphone_duo_battery_percent
+  - iphone_duo_charging_anim
+  - iphone_duo_battery_rainbow
+- [x] Battery state inputs identified:
+  - BATTERY_CHANGED
+  - level
+  - scale
+  - plugged
+  - PowerManager.isPowerSaveMode()
+
+#### Network View
+- [x] readNetworkState() inspected.
+- [x] Method size recorded: 180 code units.
+- [x] Register count recorded: 7.
+- [x] Network preference keys identified:
+  - show_fourg_icon
+  - airplane_mode_on
+- [x] Connectivity and signal API references identified.
+- [x] syncAnimationTargets() invocation identified.
+
+#### Dynamic Drawable Resolution
+- [x] Resources.getIdentifier() reference identified.
+- [x] Five normal Wi-Fi resource levels identified.
+- [x] Five unavailable Wi-Fi resource levels identified.
+
+#### SystemUI Integration
+- [x] DarkIconDispatcher references identified.
+- [x] addDarkReceiver() reference identified.
+- [x] removeDarkReceiver() reference identified.
+- [x] Handler callback cleanup references identified.
+
+### Pending Analysis
+- [ ] Full bytecode control-flow reconstruction.
+- [ ] Drawing and animation method analysis.
+- [ ] Exception handler analysis.
+- [ ] Full method-by-method verification.
+- [ ] Android 17 API compatibility assessment.
+
+### Project Safety
+- Original Android 10 archive preserved.
+- No SystemUI modifications performed.
+- No Android 17 adaptation approved yet.
+- Backup required before any future modification.
+
+### Next Step
+Continue Stage 10F with drawing, animation, and bytecode control-flow analysis.
