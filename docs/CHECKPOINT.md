@@ -494,3 +494,70 @@ Verify getEffectiveDotLevel() directly against DEX
 instructions, then continue register-level
 reconstruction of drawDots().
 
+
+## CHECKPOINT 16 — Network drawDots() Initial Analysis
+
+Date: 2026-12-13
+
+### Scope
+- Network View: drawDots()
+- Register-level reconstruction preparation.
+- Canvas drawing references.
+- Relationship with syncAnimationTargets().
+- Preparation for coordinate and alpha verification.
+
+### Preliminary Findings
+
+#### drawDots()
+- Method identified in original Android 10 DEX.
+- Register count: 20.
+- Incoming registers: 4.
+- Instruction size: 261 code units.
+- Exception handlers: None.
+
+#### Identified Field References
+- mDot
+- mS
+- mCx
+- mCy
+- mPrevDotLevel
+- mTargetDotLevel
+- mDotAnimStep
+
+#### Related Method
+- syncAnimationTargets() identified.
+- Instruction size: 139 code units.
+- Requires independent instruction-by-instruction verification.
+
+### Verification Status
+- [x] Original DEX identified.
+- [x] drawDots() method identified.
+- [x] Register count identified.
+- [x] Main field references identified.
+- [ ] Complete instruction disassembly.
+- [ ] Verify all conditional branches.
+- [ ] Map registers to fields and local values.
+- [ ] Reconstruct exact dot coordinate calculations.
+- [ ] Verify alpha interpolation.
+- [ ] Reconstruct syncAnimationTargets().
+- [ ] Verify animation scheduling and timing.
+- [ ] Android 17 compatibility assessment.
+
+### Important Note
+The findings in this checkpoint are preliminary.
+No complete drawDots() bytecode reconstruction has been approved.
+
+Do not treat proposed coordinates, alpha calculations,
+or animation behavior as verified until confirmed
+against the original DEX instructions.
+
+### Project Safety
+- Original Android 10 archive preserved.
+- Original DEX remains unmodified.
+- No SystemUI modifications performed.
+- Android 17 adaptation not approved.
+
+### Next Step
+Complete register-level disassembly of drawDots(),
+then reconstruct syncAnimationTargets() and verify
+the relationship between dot rendering and animation.
