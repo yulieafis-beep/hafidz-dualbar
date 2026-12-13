@@ -1345,3 +1345,74 @@ Constant Analysis.
 
 ### Next
 CHECKPOINT 61 — Resource table resolution, vector attribute decoding and DEX class relationship analysis.
+
+## CHECKPOINT 67 — Binder Data Flow to View Operations
+
+### Source
+- SystemUI.apk
+- classes2.dex
+- MobileIconBinder coroutine bytecode references
+
+### Signal flow
+getIcon():
+- SignalIconModel.getLevel()
+- getNumberOfLevels()
+- getShowExclamationMark()
+- ThemeIconController.getThemedSignalIcon()
+- ImageView.setImageDrawable()
+- SignalDrawable.setLevel()
+
+### Network type flow
+getNetworkTypeIcon():
+- getSmallMobileData()
+- Flow.distinctUntilChanged()
+- Flow.combine()
+
+### Network background
+getNetworkTypeBackground():
+- FrameLayout.setBackgroundResource()
+- FrameLayout.setBackgroundTintList()
+- ImageView.setImageTintList()
+
+### Activity
+getActivityInVisible():
+- Dedicated coroutine collector
+
+getActivityOutVisible():
+- Dedicated coroutine collector
+
+getActivityContainerVisible():
+- Dedicated coroutine collector
+- View visibility updates
+
+### Content description
+getContentDescription():
+- Flow.distinctUntilChanged()
+- View.setContentDescription()
+- StatusBarIconView.setDecorColor()
+
+### Visibility
+- Multiple View.setVisibility() calls
+- ViewGroup.requestLayout()
+
+### Special finding
+DEX contains:
+- cellular
+- satelliteV2
+
+### Analysis
+- Signal rendering is dynamic.
+- Network type and small mobile data are combined.
+- Network background is independently updated.
+- Incoming and outgoing activity use separate collectors.
+- Content description has its own collector.
+- Exact ImageView-to-resource-name mapping remains unresolved.
+
+### Implementation
+Not started.
+No APK modifications.
+
+### Next
+CHECKPOINT 68 — Resolve R$id and R$layout resource
+symbols, then map binder constructor parameters to
+actual layout components.

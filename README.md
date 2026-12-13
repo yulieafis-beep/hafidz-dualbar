@@ -450,3 +450,8 @@ DRAWING METHOD BYTECODE ANALYSIS
 - **Source & Resources:** Directly uploaded `SystemUI.apk` (55,812,065 bytes, 4,325 ZIP entries, 3 DEX files, `resources.arsc` 16,578,132 bytes, SHA256 `02c9a7fd26f49b7454efcdb2d894dca0babd442b43dd3b65ba9fe6eb8a1f3f13`) with confirmed status bar / signal layouts and `ic_*_mobiledata_updated.xml` drawables.
 - **DEX & Scope:** Audited signal and icon classes (`MobileSignalController`, `ModernStatusBarMobileView`, `MobileViewLogger`, `MobileIconsViewModel`, `StatusBarPipelineFlags`, `StatusBarIconControllerImpl`); include IDs, vector typed attributes, and runtime binding remain pending; original APK untouched.
 - **Next:** CHECKPOINT 61 — Resource table resolution, vector attribute decoding and DEX class relationship analysis.
+
+### CHECKPOINT 67 — Binder Data Flow to View Operations
+- **Source & Flows:** `SystemUI.apk` (`classes2.dex`) `MobileIconBinder` coroutine references covering signal (`getIcon()`), network type (`getNetworkTypeIcon()` with `getSmallMobileData()`, `distinctUntilChanged()`, `combine()`), network background (`getNetworkTypeBackground()`), separate activity collectors, content description, and visibility/layout updates.
+- **Findings & Status:** Found `cellular` and `satelliteV2` references; ImageView-to-resource-name mapping remains unresolved; implementation not started and no APK modifications.
+- **Next:** CHECKPOINT 68 — Resolve R$id and R$layout resource symbols, then map binder constructor parameters to actual layout components.
