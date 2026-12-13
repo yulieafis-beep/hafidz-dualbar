@@ -397,3 +397,51 @@ until their exact bytecode branches are independently verified.
 ### Next Step
 Continue detailed bytecode reconstruction, then begin Stage 10G:
 Android 17 compatibility assessment.
+
+## CHECKPOINT 14 — Network Animation Geometry Analysis
+
+Date: 2026-12-13
+
+### Scope
+- Network View: drawDots()
+- Network View: syncAnimationTargets()
+- Relationship between animation targets and rendered dots.
+
+### Preliminary Findings
+- drawDots() uses Canvas drawing operations.
+- Canvas.drawCircle() is part of the dot-rendering path.
+- Math.toRadians() and Math.sin() are referenced.
+- Paint alpha is updated during rendering.
+- mDot and mTint are relevant fields in the drawing path.
+- Four-dot rendering structure was identified in the
+  preliminary analysis.
+
+### Verification Status
+- [ ] Complete drawDots() instruction-by-instruction reconstruction.
+- [ ] Register mapping for X/Y coordinate calculations.
+- [ ] Exact angle and radius formulas.
+- [ ] Alpha interpolation and clamping conditions.
+- [ ] Increasing-level and decreasing-level animation branches.
+- [ ] Full syncAnimationTargets() state-transition reconstruction.
+- [ ] Confirm all previously reported float constants.
+- [ ] Re-verify Runnable scheduling and timing constants.
+- [ ] Android 17 compatibility assessment.
+
+### Important Note
+The geometry, interpolation, and float constants listed in
+previous analysis remain preliminary until independently
+verified against the complete DEX instructions.
+
+Previously reported animation intervals must also remain
+subject to final bytecode verification.
+
+### Project Safety
+- Original Android 10 archive preserved.
+- Source DEX remains unmodified.
+- No SystemUI modifications performed.
+- Android 17 adaptation not approved.
+
+### Next Step
+Complete register-level reconstruction of drawDots(),
+then correlate its calculations with syncAnimationTargets().
+Proceed to Stage 10G only after the source analysis is complete.
