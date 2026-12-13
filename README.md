@@ -445,3 +445,8 @@ DRAWING METHOD BYTECODE ANALYSIS
 - **Bytecode Verified:** `prepRing()` (`RectF.set()`, `Paint.setStrokeWidth()`, `mCharging`/`mPowerSave`/`mRainbowStyle`, `ensureRainbowShaders()`), `drawRingAnimated()` (`mSplitProgress`, `mTrack`, `mFill`, `getAnimatedLevel()`, two `arc()` calls, `Math.min()`), and `drawBoltIcon()` (`mBoltPath`, `mBoltBounds`, `mBoltMatrix`, `mDrawBoltPath`, `mBoltPaint`, `Matrix.reset()`/`postTranslate()`/`postScale()`, `Path.transform()`, `Canvas.drawPath()`).
 - **Status:** Exact dimensions, angles, bolt coordinates, and interpolation remain unverified; original DEX unchanged, no SystemUI modification, implementation not started.
 - **Next:** CHECKPOINT 49 — Measurement and Geometry Constant Analysis.
+
+### CHECKPOINT 60 — Direct SystemUI APK Audit
+- **Source & Resources:** Directly uploaded `SystemUI.apk` (55,812,065 bytes, 4,325 ZIP entries, 3 DEX files, `resources.arsc` 16,578,132 bytes, SHA256 `02c9a7fd26f49b7454efcdb2d894dca0babd442b43dd3b65ba9fe6eb8a1f3f13`) with confirmed status bar / signal layouts and `ic_*_mobiledata_updated.xml` drawables.
+- **DEX & Scope:** Audited signal and icon classes (`MobileSignalController`, `ModernStatusBarMobileView`, `MobileViewLogger`, `MobileIconsViewModel`, `StatusBarPipelineFlags`, `StatusBarIconControllerImpl`); include IDs, vector typed attributes, and runtime binding remain pending; original APK untouched.
+- **Next:** CHECKPOINT 61 — Resource table resolution, vector attribute decoding and DEX class relationship analysis.

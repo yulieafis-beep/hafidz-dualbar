@@ -1301,3 +1301,47 @@ Next:
 CHECKPOINT 49 — Measurement and Geometry
 Constant Analysis.
 
+
+## CHECKPOINT 60 — Direct SystemUI APK Audit
+
+### Source
+- Directly uploaded SystemUI.apk
+- Size: 55,812,065 bytes
+- ZIP entries: 4,325
+- DEX files: 3
+- resources.arsc: 16,578,132 bytes
+- SHA256: 02c9a7fd26f49b7454efcdb2d894dca0babd442b43dd3b65ba9fe6eb8a1f3f13
+
+### Confirmed resources
+- system_icons.xml
+- status_bar.xml
+- super_status_bar.xml
+- mobile_signal_group.xml
+- status_bar_mobile_signal_group_new.xml
+- status_bar_mobile_signal_group_inner.xml
+- new_status_bar_wifi_group.xml
+- status_bar_wifi_group_inner.xml
+
+### Updated drawables
+- ic_4g_mobiledata_updated.xml
+- ic_4g_plus_mobiledata_updated.xml
+- ic_lte_mobiledata_updated.xml
+- ic_lte_plus_mobiledata_updated.xml
+
+### DEX findings
+- MobileSignalController
+- ModernStatusBarMobileView
+- MobileViewLogger
+- MobileIconsViewModel
+- StatusBarPipelineFlags
+- StatusBarIconControllerImpl
+
+### Limitations
+- Include resource IDs not yet reliably resolved.
+- Vector typed attributes not yet fully decoded.
+- Runtime method-level binding path not yet traced.
+- No APK modification performed.
+- Original APK remains untouched.
+
+### Next
+CHECKPOINT 61 — Resource table resolution, vector attribute decoding and DEX class relationship analysis.
