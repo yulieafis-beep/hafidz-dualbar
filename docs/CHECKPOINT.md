@@ -360,3 +360,40 @@ Date: 2026-12-13
 
 ### Next Step
 Analyze getAnimatedLevel(), drawDots(), and run() methods in detail.
+
+## CHECKPOINT 13 — Animation Bytecode Analysis
+
+Date: 2026-12-13
+
+### Scope
+- Battery View: getAnimatedLevel(), run()
+- Network View: drawDots(), syncAnimationTargets(), run()
+
+### Findings
+- Battery animation uses uptime-based timing.
+- Network dot drawing uses trigonometric positioning and Canvas drawing.
+- Both Views use Runnable-based updates and invalidate().
+- Network View separates animation updates from slower state polling.
+- Animation state is managed through dedicated fields in both Views.
+
+### Verification Status
+- [x] DEX source extracted and checksum recorded.
+- [x] Target method structures inventoried.
+- [x] Main field and method relationships identified.
+- [ ] Exact animation constants and branch conditions verified.
+- [ ] Full Runnable scheduling reconstructed.
+- [ ] Complete exception-flow analysis.
+- [ ] Android 17 compatibility assessment.
+
+### Important Note
+Previously identified timing constants and intervals remain preliminary
+until their exact bytecode branches are independently verified.
+
+### Project Safety
+- Original Android 10 archive preserved.
+- No SystemUI modifications performed.
+- Android 17 adaptation not approved.
+
+### Next Step
+Continue detailed bytecode reconstruction, then begin Stage 10G:
+Android 17 compatibility assessment.
